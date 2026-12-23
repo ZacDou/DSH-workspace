@@ -1,0 +1,74 @@
+html body .qy-bilingual-translation {
+  display: block !important;
+  box-sizing: border-box !important;
+  float: none !important;
+  clear: both !important;
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0.38em 0 0.08em !important;
+  padding: 0 0 0 0.68em !important;
+  border: 0 !important;
+  border-left: 2px solid rgba(37, 99, 235, 0.42) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  line-height: 1.58 !important;
+  letter-spacing: normal !important;
+  text-align: inherit !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  opacity: 0.94 !important;
+  unicode-bidi: plaintext !important;
+  user-select: text !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  visibility: visible !important;
+}
+
+html body h1 .qy-bilingual-translation {
+  font-size: 0.54em !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+
+html body h2 .qy-bilingual-translation {
+  font-size: 0.64em !important;
+  font-weight: 500 !important;
+  line-height: 1.48 !important;
+}
+
+html body h3 .qy-bilingual-translation {
+  font-size: 0.76em !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+html body h4 .qy-bilingual-translation,
+html body h5 .qy-bilingual-translation,
+html body h6 .qy-bilingual-translation {
+  font-size: 0.88em !important;
+  font-weight: 400 !important;
+  line-height: 1.52 !important;
+}
+
+@media print {
+  html body .qy-bilingual-translation {
+    color: inherit !important;
+    border-left-color: #999 !important;
+  }
+}

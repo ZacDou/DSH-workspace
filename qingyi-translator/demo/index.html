@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Quiet Craft of Reading in a Second Language — Lumen Journal</title>
+  <style>
+    :root {
+      --ink: #1b2638;
+      --muted: #667287;
+      --line: #e3e7ee;
+      --paper: #fbfaf7;
+      --accent: #b04b2f;
+      --blue: #225d9b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 17px/1.78 Georgia, "Times New Roman", serif;
+    }
+    a { color: var(--blue); text-underline-offset: 4px; }
+    button, input { font: inherit; }
+
+    .site-head {
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 250, 247, .94);
+    }
+    .site-head-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 26px;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    .logo {
+      color: #192235;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+    .logo-mark { color: var(--accent); }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 26px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .site-nav a { color: #4c5a6d; text-decoration: none; }
+    .site-nav a:hover { color: var(--accent); }
+    .subscribe {
+      padding: 9px 15px;
+      border: 1px solid #cbd3df;
+      border-radius: 999px;
+      color: #26384f;
+      background: #fff;
+      font: 600 11px/1 "Segoe UI", sans-serif;
+      letter-spacing: .05em;
+      cursor: pointer;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 710px) 230px;
+      gap: 66px;
+      align-items: start;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 55px 26px 80px;
+    }
+    article { min-width: 0; }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+      color: var(--accent);
+      font: 700 11px/1 "Segoe UI", sans-serif;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 29px; height: 1px; background: var(--accent); }
+    h1 {
+      margin: 0;
+      color: #162235;
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 600;
+      line-height: 1.09;
+      letter-spacing: -.025em;
+    }
+    .dek {
+      margin: 23px 0 22px;
+      color: #526075;
+      font-size: 21px;
+      line-height: 1.58;
+    }
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 36px;
+      color: #728095;
+      font: 12px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, #c46c48, #943d2d);
+      font-weight: 700;
+    }
+    .hero-art {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      min-height: 285px;
+      margin: 0 0 39px;
+      overflow: hidden;
+      border-radius: 3px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 78% 26%, rgba(255, 214, 153, .88) 0 8%, rgba(255, 214, 153, 0) 8.5%),
+        radial-gradient(100% 150% at 95% 100%, #8eb8c5 0%, rgba(142, 184, 197, 0) 55%),
+        linear-gradient(135deg, #193452 0%, #315f7c 46%, #c87a55 100%);
+    }
+    .hero-art-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 33px;
+    }
+    .hero-art-copy span {
+      font: 600 10px/1 "Segoe UI", sans-serif;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      opacity: .78;
+    }
+    .hero-art-copy strong {
+      max-width: 370px;
+      font-size: 31px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .book {
+      align-self: end;
+      justify-self: center;
+      width: 125px;
+      height: 188px;
+      margin-bottom: -18px;
+      border-radius: 4px 8px 3px 3px;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .14) 0 7px, rgba(0, 0, 0, 0) 7px 13px, rgba(0, 0, 0, .07) 13px 15px, rgba(0, 0, 0, 0) 15px),
+        linear-gradient(150deg, #f5e6c7, #d7b886);
+      box-shadow: 13px 17px 25px rgba(8, 20, 37, .25);
+      transform: rotate(8deg);
+    }
+    article p { margin: 0 0 24px; }
+    article h2 {
+      margin: 43px 0 17px;
+      color: #1a2a42;
+      font-size: 31px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -.012em;
+    }
+    article h3 { margin: 30px 0 12px; font-size: 23px; font-weight: 600; }
+    .lead:first-letter {
+      float: left;
+      margin: 8px 9px 0 0;
+      color: var(--accent);
+      font-size: 67px;
+      line-height: .73;
+    }
+    blockquote {
+      margin: 33px 0;
+      padding: 6px 0 6px 25px;
+      border-left: 3px solid var(--accent);
+      color: #34445c;
+      font-size: 25px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    blockquote footer { margin-top: 12px; color: #8994a3; font: 11px/1.4 "Segoe UI", sans-serif; font-style: normal; letter-spacing: .06em; }
+    .inline-card {
+      margin: 29px 0;
+      padding: 21px 23px;
+      border: 1px solid #d6e1ee;
+      border-radius: 12px;
+      background: #f3f8fd;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+    }
+    .inline-card strong { display: block; margin-bottom: 4px; color: #244c78; font-size: 13px; letter-spacing: .03em; }
+    .inline-card p { margin: 0; color: #58708d; line-height: 1.65; }
+    ol { margin: 0 0 27px; padding-left: 25px; }
+    li { margin: 8px 0; padding-left: 5px; }
+    .table-wrap { margin: 27px 0 31px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font: 14px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #344a67; background: #f0f4f9; font-size: 12px; letter-spacing: .04em; }
+    td { color: #576779; }
+    .code-block {
+      margin: 25px 0;
+      padding: 17px 19px;
+      overflow-x: auto;
+      border-radius: 10px;
+      color: #dbeafe;
+      background: #17273a;
+      font: 12px/1.75 Consolas, "Courier New", monospace;
+      white-space: pre;
+    }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 33px 0; padding-top: 23px; border-top: 1px solid var(--line); font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+    .save-btn {
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      background: #254d76;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .comment {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 12px;
+      border: 1px solid #d4ddea;
+      border-radius: 8px;
+      color: #30425a;
+      background: #fff;
+    }
+    .comment::placeholder { color: #8e9caf; }
+    .aside-note {
+      position: sticky;
+      top: 27px;
+      padding: 20px 19px;
+      border-top: 2px solid var(--accent);
+      color: #5d6b7e;
+      background: #f4f0e7;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+    .aside-note strong { display: block; margin-bottom: 7px; color: #774332; font: 700 10px/1.3 "Segoe UI", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .aside-note p { margin: 0 0 12px; }
+    .aside-note ul { margin: 0; padding-left: 18px; }
+    .aside-note li { margin: 4px 0; }
+    .site-foot {
+      border-top: 1px solid var(--line);
+      color: #8490a1;
+      font: 11px/1.5 "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    .site-foot div { max-width: 1120px; margin: 0 auto; padding: 24px 26px; }
+    [data-keep] { margin-top: 31px; padding: 12px 15px; border: 1px dashed #c9d3e1; color: #778598; font: 11px/1.6 "Segoe UI", sans-serif; }
+    @media (max-width: 880px) {
+      .layout { display: block; padding-top: 35px; }
+      aside { display: none; }
+      .site-nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .site-head-inner { padding: 16px; }
+      .layout { padding: 29px 17px 60px; }
+      .byline { margin-bottom: 25px; }
+      .hero-art { grid-template-columns: 1fr; min-height: 230px; }
+      .hero-art-copy { padding: 24px; }
+      .book { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="site-head-inner">
+      <a class="logo" href="#"><span class="logo-mark">L</span>UMEN JOURNAL</a>
+      <nav class="site-nav" aria-label="Journal sections">
+        <a href="#reading">Reading</a>
+        <a href="#practice">Practice</a>
+        <a href="#notes">Notes</a>
+      </nav>
+      <button class="subscribe" id="subscribeBtn" type="button">Subscribe</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <article id="article">
+      <p class="kicker">Field Notes · Language &amp; Attention</p>
+      <h1 id="article-title">The Quiet Craft of Reading in a Second Language</h1>
+      <p class="dek" id="dek">A good translation does not replace the original. It gives you a second window into the same room, and teaches your eyes to move between them.</p>
+      <div class="byline">
+        <span class="avatar" aria-hidden="true">M</span>
+        <span>By <strong>Mira Chen</strong> &nbsp;·&nbsp; December 18, 2026 &nbsp;·&nbsp; 7 min read</span>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="An open book beside a quiet window">
+        <div class="hero-art-copy">
+          <span>A reader's notebook</span>
+          <strong>Slow pages, wider horizons.</strong>
+        </div>
+        <div class="book" aria-hidden="true"></div>
+      </div>
+
+      <section id="reading">
+        <p class="lead" id="lead">Reading across languages is less like crossing a border and more like learning the weather of a new place. At first, every sentence feels heavy. Then one afternoon you notice that you have stopped translating word by word, and the meaning arrives on its own.</p>
+        <p id="inline-p">The change is subtle but <strong>remarkably durable</strong>. A <a href="#practice">steady reading habit</a> builds a bridge between the patient reader and the <em>living, breathing</em> text.</p>
+        <blockquote id="quote">
+          “A language is not a list of words. It is a way of noticing what the world is made of.”
+          <footer>— A note pinned above a translator's desk</footer>
+        </blockquote>
+        <div class="inline-card" id="inline-card">
+          <strong>A SMALL EXPERIMENT</strong>
+          <p id="split">Read one page slowly, then read it again with a translation beside you. Notice which details become clearer the second time.</p>
+        </div>
+      </section>
+
+      <section id="practice">
+        <h2>Reading is a conversation, not a test</h2>
+        <p>When a paragraph resists you, do not rush to look up every word. First ask what the writer is trying to do: explaining, persuading, remembering, or simply enjoying the sound of a sentence. Context is a generous teacher.</p>
+        <h3>Three habits that help</h3>
+        <ol id="list">
+          <li>Keep a short pace and finish the paragraph before reaching for a dictionary.</li>
+          <li>Read the translation after your first pass, then return to the original.</li>
+          <li>Write down one phrase that surprised you, not twelve words that did not.</li>
+        </ol>
+        <div class="table-wrap">
+          <table id="benefits">
+            <thead>
+              <tr><th>Practice</th><th>What it trains</th><th>Best moment</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Reading aloud</td><td>Rhythm and confidence</td><td>When a sentence feels tangled</td></tr>
+              <tr><td>Parallel reading</td><td>Attention to nuance</td><td>After the first reading</td></tr>
+              <tr><td>Keeping a notebook</td><td>Long-term memory</td><td>When a phrase makes you pause</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="notes">A note on tools</h3>
+        <p>Good tools stay out of the way. A bilingual view is useful, yet the goal is not to read more translations; it is to need them less. Let the original remain visible, and let the translated line be a quiet companion beneath it.</p>
+        <pre class="code-block" id="code" translate="no"><code>const attention = focus + patience;
+for (const page of library) {
+  read(page);
+}</code></pre>
+        <div class="actions">
+          <button class="save-btn" id="saveBtn" type="button">Save this article</button>
+          <input class="comment" id="comment" type="text" aria-label="Add a reading note" placeholder="Add a reading note…">
+        </div>
+      </section>
+
+      <p data-keep id="notranslate" translate="no" class="notranslate">Lumen Journal · Brand names and technical tokens such as LUMEN-2026 stay as they are.</p>
+      <p id="hidden" style="display: none">This hidden paragraph must never be extracted or translated.</p>
+    </article>
+
+    <aside>
+      <div class="aside-note">
+        <strong>Reader's sidebar</strong>
+        <p>This page is a safe, local playground for the Qingyi extension. Nothing you translate here is sent anywhere else.</p>
+        <ul>
+          <li>Translate the whole page.</li>
+          <li>Switch between bilingual and translated-only views.</li>
+          <li>Select a phrase to try quick translation.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-foot"><div>Lumen Journal · A demonstration page for the Qingyi web translator</div></footer>
+</body>
+</html>

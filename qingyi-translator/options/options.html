@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轻译 · 设置</title>
+  <link rel="icon" type="image/png" href="../icons/icon32.png">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page-glow page-glow-one" aria-hidden="true"></div>
+  <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#provider" aria-label="轻译设置首页">
+        <img src="../icons/icon48.png" alt="" class="brand-icon">
+        <span class="brand-copy">
+          <span class="brand-name">轻译</span>
+          <span class="brand-sub">让每一页都读得懂</span>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="header-chip"><span class="header-chip-dot"></span>设置中心</span>
+        <span class="version">v<span class="js-version">1.0.2</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="设置导航">
+      <div class="side-card">
+        <p class="side-label">设置导航</p>
+        <nav class="side-nav">
+          <a class="nav-link is-active" href="#provider"><span class="nav-number">01</span>翻译服务</a>
+          <a class="nav-link" href="#preferences"><span class="nav-number">02</span>偏好设置</a>
+          <a class="nav-link" href="#shortcuts"><span class="nav-number">03</span>快捷键</a>
+          <a class="nav-link" href="#privacy"><span class="nav-number">04</span>隐私说明</a>
+        </nav>
+      </div>
+      <div class="side-note">
+        <div class="side-note-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 4.5 6v5.4c0 4.3 3.2 8.3 7.5 9.6 4.3-1.3 7.5-5.3 7.5-9.6V6L12 3Z"></path>
+            <path d="m8.8 12 2.1 2.1 4.4-4.5"></path>
+          </svg>
+        </div>
+        <div>
+          <strong>本地优先</strong>
+          <p>扩展不收集浏览记录，不经过任何中转服务器。</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <section class="panel reveal" id="provider" aria-labelledby="providerTitle">
+        <div class="panel-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2 id="providerTitle">翻译服务</h2>
+            <p>选择一个适合你的引擎。大多数情况下，保持“智能免费”即可。</p>
+          </div>
+        </div>
+
+        <div class="provider-grid" id="providerGrid" role="radiogroup" aria-label="翻译服务"></div>
+
+        <div class="api-config" id="apiConfig" hidden>
+          <div class="api-config-head">
+            <div>
+              <div class="api-kicker"><span class="api-kicker-dot"></span>OpenAI 兼容接口</div>
+              <h3>AI 大模型连接</h3>
+              <p>支持 DeepSeek、OpenAI 以及任意兼容 <code>/chat/completions</code> 的服务。</p>
+            </div>
+            <div class="api-presets" aria-label="快速填入">
+              <span>快速填入</span>
+              <button class="preset-btn" type="button" data-preset="deepseek">DeepSeek</button>
+              <button class="preset-btn" type="button" data-preset="openai">OpenAI</button>
+            </div>
+          </div>
+
+          <div class="api-form">
+            <div class="form-field form-field-wide">
+              <label for="apiEndpoint">API 地址</label>
+              <div class="input-wrap">
+                <span class="input-prefix" aria-hidden="true">URL</span>
+                <input id="apiEndpoint" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.deepseek.com/v1">
+              </div>
+              <p class="field-help">可填写 Base URL 或完整的 <code>/chat/completions</code> 地址。</p>
+            </div>
+            <div class="form-field">
+              <label for="apiModel">模型名称</label>
+              <div class="input-wrap">
+                <span class="input-prefix" aria-hidden="true">AI</span>
+                <input id="apiModel" type="text" autocomplete="off" spellcheck="false" placeholder="deepseek-chat">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="apiKey">API Key</label>
+              <div class="input-wrap">
+                <span class="input-prefix" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                  </svg>
+                </span>
+                <input id="apiKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="sk-...">
+                <button class="input-action" id="apiKeyToggle" type="button" aria-label="显示 API Key" title="显示或隐藏 API Key">显示</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="api-actions">
+            <button class="btn btn-primary" id="saveApiBtn" type="button">保存并测试连接</button>
+            <span class="inline-status" id="apiStatus" role="status" aria-live="polite"></span>
+          </div>
+          <p class="form-note">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 11v5M12 7.5v.3"></path>
+            </svg>
+            API Key 只保存在本机的扩展本地存储中，不会同步到其他设备。保存时浏览器会请求访问你填写的接口域名。
+          </p>
+        </div>
+      </section>
+
+      <section class="panel reveal" id="preferences" aria-labelledby="preferencesTitle">
+        <div class="panel-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h2 id="preferencesTitle">偏好设置</h2>
+            <p>设置默认的翻译方式，以及选中文字时的交互行为。</p>
+          </div>
+        </div>
+
+        <div class="preference-list">
+          <div class="preference-row">
+            <div class="preference-copy">
+              <label for="optTarget">默认目标语言</label>
+              <p>工具栏弹窗和划词翻译都会优先使用这个语言。</p>
+            </div>
+            <div class="select-wrap preference-control">
+              <select id="optTarget" aria-label="默认目标语言"></select>
+            </div>
+          </div>
+          <div class="preference-row">
+            <div class="preference-copy">
+              <label for="optMode">默认对照模式</label>
+              <p>“双语对照”会保留原文并在下方显示译文；“仅译文”会直接替换原文。</p>
+            </div>
+            <div class="select-wrap preference-control">
+              <select id="optMode" aria-label="默认对照模式">
+                <option value="bilingual">双语对照</option>
+                <option value="replace">仅译文</option>
+              </select>
+            </div>
+          </div>
+          <div class="preference-row">
+            <div class="preference-copy">
+              <label for="optSelectionEnabled">划词翻译</label>
+              <p>在网页中选中文字后，显示一个小巧的“翻译”按钮。</p>
+            </div>
+            <label class="switch" aria-label="启用划词翻译">
+              <input id="optSelectionEnabled" type="checkbox">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="blocklist-field">
+          <div class="blocklist-head">
+            <div>
+              <label for="optBlocklist">划词按钮停用网站</label>
+              <p>每行一个域名，例如 <code>example.com</code>。会同时匹配它的子域名。</p>
+            </div>
+            <span class="blocklist-badge">可选</span>
+          </div>
+          <textarea id="optBlocklist" rows="4" spellcheck="false" placeholder="example.com&#10;news.example.org"></textarea>
+          <p class="field-help">只停用自动浮出的划词按钮；工具栏按钮和右键菜单仍可手动翻译。</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="savePrefsBtn" type="button">保存偏好设置</button>
+          <span class="inline-status" id="prefsStatus" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="panel reveal" id="shortcuts" aria-labelledby="shortcutsTitle">
+        <div class="panel-heading">
+          <span class="section-number">03</span>
+          <div>
+            <h2 id="shortcutsTitle">快捷键</h2>
+            <p>不用打开弹窗，也能快速翻译或恢复当前页面。</p>
+          </div>
+        </div>
+
+        <div class="shortcut-list" aria-live="polite">
+          <div class="shortcut-row" data-command="translate-page">
+            <div class="shortcut-info">
+              <span class="shortcut-name">翻译当前页面 / 重新翻译</span>
+              <span class="shortcut-desc">按一次提取正文并翻译；已翻译时再次按会重新翻译。</span>
+              <span class="shortcut-default" data-default-for="translate-page" hidden></span>
+            </div>
+            <div class="shortcut-keys" data-shortcut-for="translate-page" data-state="loading" role="group" aria-label="正在读取快捷键">
+              <span class="shortcut-placeholder">读取中…</span>
+            </div>
+          </div>
+          <div class="shortcut-row" data-command="restore-page">
+            <div class="shortcut-info">
+              <span class="shortcut-name">恢复页面原文</span>
+              <span class="shortcut-desc">移除译文，恢复网页原来的文字和样式。</span>
+              <span class="shortcut-default" data-default-for="restore-page" hidden></span>
+            </div>
+            <div class="shortcut-keys" data-shortcut-for="restore-page" data-state="loading" role="group" aria-label="正在读取快捷键">
+              <span class="shortcut-placeholder">读取中…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="shortcut-foot">
+          <p>快捷键由浏览器统一管理。修改后切回本页，这里会自动刷新显示；若新快捷键没有生效，请检查浏览器快捷键设置中的冲突提示。</p>
+          <button class="btn btn-secondary" id="shortcutBtn" type="button">打开浏览器快捷键设置</button>
+        </div>
+      </section>
+
+      <section class="panel reveal" id="privacy" aria-labelledby="privacyTitle">
+        <div class="panel-heading">
+          <span class="section-number">04</span>
+          <div>
+            <h2 id="privacyTitle">隐私说明</h2>
+            <p>翻译是一件贴近阅读的事，我们把边界说清楚。</p>
+          </div>
+        </div>
+
+        <div class="privacy-grid">
+          <div class="privacy-item">
+            <span class="privacy-icon privacy-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h10M4 18h7"></path>
+                <path d="m16 16 2 2 3-3"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>只读取当前页面的可见文字</strong>
+              <p>翻译整页时，只提取你当前正在浏览的页面里的正文文字；不会扫描其他标签页或浏览历史。</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <span class="privacy-icon privacy-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4.5 6v5.4c0 4.3 3.2 8.3 7.5 9.6 4.3-1.3 7.5-5.3 7.5-9.6V6L12 3Z"></path>
+                <path d="m8.8 12 2.1 2.1 4.4-4.5"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>没有中转服务器，也没有统计埋点</strong>
+              <p>扩展不会把翻译内容发送给开发者。你选择的翻译服务会收到待翻译的文字，其隐私政策由对应服务商说明。</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <span class="privacy-icon privacy-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>API Key 只保存在本机</strong>
+              <p>自定义 AI 接口的地址、模型和 Key 保存于扩展的本地存储，不参与浏览器账号同步，也不会注入到网页脚本中。</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <span class="privacy-icon privacy-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12a7 7 0 0 1 11.7-5.2L19 9"></path>
+                <path d="M19 4v5h-5"></path>
+                <path d="M19 12a7 7 0 0 1-11.7 5.2L5 15"></path>
+                <path d="M5 20v-5h5"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>原文可随时恢复</strong>
+              <p>整页翻译只在当前页面生命周期内生效，刷新页面或点击“恢复原文”即可还原，不会改写网页的服务器内容。</p>
+            </div>
+          </div>
+        </div>
+        <div class="service-note">
+          <strong>关于免费翻译服务</strong>
+          <p>“微软 Edge 翻译”“哔哩哔哩翻译”和“MyMemory”使用的是第三方公开的免密钥接口，并非由轻译运营。它们可能调整接口、限流或产生额度限制；遇到不可用时可切换到其他服务或配置自己的 AI 接口。</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>轻译 v<span class="js-version">1.0.2</span></span>
+        <span class="footer-dot">·</span>
+        <span>为 360 浏览器等 Chromium 内核浏览器打造</span>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/translate-service.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "unset": [
+    {
+      "command": "translate-page",
+      "state": "unset",
+      "keys": [],
+      "label": "当前未设置快捷键",
+      "text": "未设置",
+      "defaultHint": "默认：Alt+Shift+T"
+    },
+    {
+      "command": "restore-page",
+      "state": "unset",
+      "keys": [],
+      "label": "当前未设置快捷键",
+      "text": "未设置",
+      "defaultHint": "默认：Alt+Shift+R"
+    }
+  ],
+  "custom": [
+    {
+      "command": "translate-page",
+      "state": "set",
+      "keys": [
+        "Alt",
+        "Shift",
+        "Y"
+      ],
+      "label": "当前快捷键：Alt + Shift + Y",
+      "text": "Alt + Shift + Y",
+      "defaultHint": "默认：Alt+Shift+T"
+    },
+    {
+      "command": "restore-page",
+      "state": "set",
+      "keys": [
+        "Alt",
+        "Shift",
+        "U"
+      ],
+      "label": "当前快捷键：Alt + Shift + U",
+      "text": "Alt + Shift + U",
+      "defaultHint": "默认：Alt+Shift+R"
+    }
+  ],
+  "oneCleared": [
+    {
+      "command": "translate-page",
+      "state": "unset",
+      "keys": [],
+      "label": "当前未设置快捷键",
+      "text": "未设置",
+      "defaultHint": "默认：Alt+Shift+T"
+    },
+    {
+      "command": "restore-page",
+      "state": "set",
+      "keys": [
+        "Alt",
+        "Shift",
+        "U"
+      ],
+      "label": "当前快捷键：Alt + Shift + U",
+      "text": "Alt + Shift + U",
+      "defaultHint": "默认：Alt+Shift+R"
+    }
+  ],
+  "bothCleared": [
+    {
+      "command": "translate-page",
+      "state": "unset",
+      "keys": [],
+      "label": "当前未设置快捷键",
+      "text": "未设置",
+      "defaultHint": "默认：Alt+Shift+T"
+    },
+    {
+      "command": "restore-page",
+      "state": "unset",
+      "keys": [],
+      "label": "当前未设置快捷键",
+      "text": "未设置",
+      "defaultHint": "默认：Alt+Shift+R"
+    }
+  ],
+  "defaultsAssigned": [
+    {
+      "command": "translate-page",
+      "state": "set",
+      "keys": [
+        "Alt",
+        "Shift",
+        "T"
+      ],
+      "label": "当前快捷键：Alt + Shift + T",
+      "text": "Alt + Shift + T",
+      "defaultHint": ""
+    },
+    {
+      "command": "restore-page",
+      "state": "set",
+      "keys": [
+        "Alt",
+        "Shift",
+        "R"
+      ],
+      "label": "当前快捷键：Alt + Shift + R",
+      "text": "Alt + Shift + R",
+      "defaultHint": ""
+    }
+  ]
+}

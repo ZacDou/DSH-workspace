@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轻译 · 网页翻译</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup" id="popup">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon48.png" alt="">
+        <div>
+          <h1>轻译</h1>
+          <p>网页全文翻译 · 划词即译</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="打开设置" title="设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.88.34h.08A1.7 1.7 0 0 0 10.12 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section class="page-card" aria-label="当前页面">
+      <div class="page-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>当前页面</span>
+      </div>
+      <span class="state-chip" id="stateChip" data-status="loading">读取中</span>
+      <div class="page-title" id="pageTitle">正在读取页面…</div>
+      <div class="page-meta">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"></path>
+        </svg>
+        <span id="pageHost">正在识别网站…</span>
+      </div>
+    </section>
+
+    <section class="action-area" aria-label="翻译操作">
+      <button class="primary-btn" id="primaryBtn" type="button" data-kind="loading" disabled>
+        <span class="primary-icon" id="primaryIcon" aria-hidden="true">…</span>
+        <span id="primaryLabel">正在读取…</span>
+        <span class="primary-arrow" aria-hidden="true">→</span>
+      </button>
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-label">
+          <span>正在翻译页面</span>
+          <span id="progressText">0 / 0 段</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="翻译进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+      <div class="success-line" id="successLine" hidden>
+        <span class="success-check" aria-hidden="true">✓</span>
+        <span id="successText">翻译完成</span>
+        <button class="text-link" id="retranslateBtn" type="button">重新翻译</button>
+      </div>
+      <div class="notice" id="notice" role="alert" hidden>
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div class="notice-content">
+          <span id="noticeText"></span>
+          <button class="notice-action" id="noticeAction" type="button" hidden>打开设置</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="翻译选项">
+      <div class="setting-block">
+        <label class="field-label" for="targetSelect">目标语言</label>
+        <div class="select-wrap">
+          <select id="targetSelect" aria-label="目标语言"></select>
+        </div>
+      </div>
+      <div class="setting-block">
+        <span class="field-label">对照模式</span>
+        <div class="segmented" id="modeGroup" role="group" aria-label="对照模式">
+          <button class="mode-option" type="button" data-mode="replace" aria-pressed="false">仅译文</button>
+          <button class="mode-option" type="button" data-mode="bilingual" aria-pressed="true">双语对照</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="provider-row" aria-label="翻译服务">
+      <label class="provider-label" for="providerSelect">翻译服务</label>
+      <div class="select-wrap">
+        <select id="providerSelect" aria-label="翻译服务"></select>
+      </div>
+    </section>
+    <div class="config-hint" id="configHint" hidden>
+      <span class="config-dot"></span>
+      <span>尚未配置 AI 大模型。</span>
+      <button class="text-link" id="configLink" type="button">去配置 →</button>
+    </div>
+
+    <footer class="footer">
+      <div class="selection-line" id="selectionLine">
+        <span class="status-dot" id="selectionDot"></span>
+        <span id="selectionStatus">正在读取设置…</span>
+      </div>
+      <button class="privacy-link" id="privacyBtn" type="button">隐私说明</button>
+    </footer>
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  </main>
+  <script src="../lib/constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

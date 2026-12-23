@@ -1,0 +1,188 @@
+{
+  "tabId": 1061930707,
+  "environment": "{\"ua\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36\",\"url\":\"http://127.0.0.1:8765/demo/\",\"title\":\"The Quiet Craft of Reading in a Second Language — Lumen Journal\"}",
+  "bilingualState": {
+    "status": "translated",
+    "progress": {
+      "done": 44,
+      "total": 44
+    },
+    "target": "zh-Hans",
+    "mode": "bilingual",
+    "provider": "edge",
+    "providerLabel": "微软翻译",
+    "error": null,
+    "translatedCount": 44,
+    "failedCount": 0,
+    "totalCount": 44,
+    "siteExcluded": false,
+    "selectionEnabled": true
+  },
+  "bilingualInventory": {
+    "holderCount": 37,
+    "titleHolder": "第二语言阅读的静默技艺",
+    "titleText": "The Quiet Craft of Reading in a Second Language第二语言阅读的静默技艺",
+    "inlineHolder": "这种变化很微妙，却异常持久。持续的阅读习惯能在耐心的读者与活生生的文本之间搭起桥梁。",
+    "inlineStrong": "remarkably durable",
+    "inlineEm": "living, breathing",
+    "inlineLink": "steady reading habit",
+    "inlineLinkHref": "#practice",
+    "splitHolder": "先慢慢读一页，然后把译文放在旁边再读一遍。注意哪些细节在第二次阅读时变得更清晰。",
+    "quoteHolder": "—— 一张钉在译员桌上方的便条",
+    "listHolders": 3,
+    "tableHolders": 12,
+    "asideHolder": "读者侧栏",
+    "subscribeText": "订阅",
+    "saveButtonText": "保存本文",
+    "subscribeHolderInside": false,
+    "saveHolderInside": false,
+    "codeText": "const attention = focus + patience;\nfor (const page of library) {\n  read(page);\n}",
+    "codeHolderCount": 0,
+    "hiddenText": "This hidden paragraph must never be extracted or translated.",
+    "hiddenHolderCount": 0,
+    "notranslateText": "Lumen Journal · Brand names and technical tokens such as LUMEN-2026 stay as they are.",
+    "notranslateHolderCount": 0,
+    "commentPlaceholder": "Add a reading note…",
+    "commentValue": "",
+    "lead": "Reading across languages is less like crossing a border and more like learning the weather of a new place. At first, every sentence feels heavy. Then one afternoon you notice that you have stopped translating word by word, and the meaning arrives on its own.跨语言阅读与其说是跨越国界，不如说是了解一个新地方的天气。一开始，每一句话都显得沉重。然后有一天下午，你发现自己已经不再逐字翻译，意思自然而然地浮现出来。",
+    "headerText": "LUMEN 杂志\n      \n        阅读\n        实践\n        注释\n      \n      订阅",
+    "bodyHasOriginalTitle": true,
+    "selectionHostCount": 0,
+    "holderSamples": [
+      {
+        "tag": "H1",
+        "id": "article-title",
+        "text": "第二语言阅读的静默技艺"
+      },
+      {
+        "tag": "P",
+        "id": "dek",
+        "text": "好的翻译不能取代原文。它给你提供了进入同一个房间的第二个窗口，并教会你的眼睛在它们之间来回移动。"
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "作者：陈米拉 · 2026年12月18日 · 阅读时间：7分钟"
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "读者笔记本"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "节奏缓慢，视野更广阔。"
+      },
+      {
+        "tag": "P",
+        "id": "lead",
+        "text": "跨语言阅读与其说是跨越国界，不如说是了解一个新地方的天气。一开始，每一句话都显得沉重。然后有一天下午，你发现自己已经不再逐字翻译，意思自然而然地浮现出来。"
+      },
+      {
+        "tag": "P",
+        "id": "inline-p",
+        "text": "这种变化很微妙，却异常持久。持续的阅读习惯能在耐心的读者与活生生的文本之间搭起桥梁。"
+      },
+      {
+        "tag": "FOOTER",
+        "id": "",
+        "text": "—— 一张钉在译员桌上方的便条"
+      }
+    ]
+  },
+  "replaceState": {
+    "status": "translated",
+    "progress": {
+      "done": 44,
+      "total": 44
+    },
+    "target": "zh-Hans",
+    "mode": "replace",
+    "provider": "edge",
+    "providerLabel": "微软翻译",
+    "error": null,
+    "translatedCount": 44,
+    "failedCount": 0,
+    "totalCount": 44,
+    "siteExcluded": false,
+    "selectionEnabled": true
+  },
+  "replaceInventory": {
+    "holderCount": 0,
+    "titleHolder": "",
+    "titleText": "第二语言阅读的静默技艺",
+    "inlineHolder": "",
+    "inlineStrong": "异常持久",
+    "inlineEm": "活生生的",
+    "inlineLink": "稳定的阅读习惯",
+    "inlineLinkHref": "#practice",
+    "splitHolder": "",
+    "quoteHolder": "",
+    "listHolders": 0,
+    "tableHolders": 0,
+    "asideHolder": "",
+    "subscribeText": "订阅",
+    "saveButtonText": "保存本文",
+    "subscribeHolderInside": false,
+    "saveHolderInside": false,
+    "codeText": "const attention = focus + patience;\nfor (const page of library) {\n  read(page);\n}",
+    "codeHolderCount": 0,
+    "hiddenText": "This hidden paragraph must never be extracted or translated.",
+    "hiddenHolderCount": 0,
+    "notranslateText": "Lumen Journal · Brand names and technical tokens such as LUMEN-2026 stay as they are.",
+    "notranslateHolderCount": 0,
+    "commentPlaceholder": "Add a reading note…",
+    "commentValue": "",
+    "lead": "跨语言阅读与其说是跨越国界，不如说是了解一个新地方的天气。一开始，每一句话都显得沉重。然后有一天下午，你发现自己已经不再逐字翻译，意思自然而然地浮现出来。",
+    "headerText": "LUMEN 杂志\n      \n        阅读\n        实践\n        注释\n      \n      订阅",
+    "bodyHasOriginalTitle": false,
+    "selectionHostCount": 0,
+    "holderSamples": []
+  },
+  "selectionStart": {
+    "text": "The change is subtle but ",
+    "rect": {
+      "x": 74.5,
+      "y": 984.28125,
+      "width": 185.328125,
+      "height": 20
+    }
+  },
+  "selectionTrigger": {
+    "text": "译翻译",
+    "left": "265px",
+    "top": "779px",
+    "visible": true
+  },
+  "selectionResult": {
+    "translated": "变化很微妙，但",
+    "provider": "微软翻译",
+    "width": 372,
+    "height": 270.109375,
+    "left": "75px",
+    "top": "545px",
+    "copyDisabled": false,
+    "error": ""
+  },
+  "errorState": {
+    "status": "error",
+    "progress": {
+      "done": 44,
+      "total": 44
+    },
+    "target": "zh-Hans",
+    "mode": "bilingual",
+    "provider": null,
+    "providerLabel": null,
+    "error": {
+      "message": "尚未配置 AI 大模型的 API Key，请打开扩展设置完成配置。",
+      "code": "CONFIG"
+    },
+    "translatedCount": 0,
+    "failedCount": 44,
+    "totalCount": 44,
+    "siteExcluded": false,
+    "selectionEnabled": true
+  }
+}
