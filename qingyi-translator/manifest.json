@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "轻译 · 网页翻译",
   "short_name": "轻译",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "在 360 浏览器中一键翻译整页或选中文字，支持双语对照、免费翻译服务和 AI 大模型。",
   "minimum_chrome_version": "109",
   "icons": {

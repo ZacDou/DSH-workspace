@@ -316,14 +316,32 @@
     }
   }
 
-  function openOptions(hash) {
-    if (hash) {
-      chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html#' + hash) });
-    } else if (chrome.runtime.openOptionsPage) {
-      chrome.runtime.openOptionsPage();
-    } else {
-      chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html') });
+  function createOptionsTab(url, windowId) {
+    const properties = { url: url, active: true };
+    if (Number.isInteger(windowId)) properties.windowId = windowId;
+    try {
+      const pending = chrome.tabs.create(properties);
+      if (pending && typeof pending.catch === 'function') {
+        return pending.catch(function () {
+          // The original window may have closed; omit windowId and let the
+          // browser choose the popup's current window.
+          if (Number.isInteger(windowId)) {
+            try { return chrome.tabs.create({ url: url, active: true }).catch(function () {}); } catch (error) {}
+          }
+        });
+      }
+    } catch (error) {
+      // Very old implementations without Promise support still create the tab.
     }
+    return undefined;
+  }
+
+  function openOptions(hash) {
+    const url = chrome.runtime.getURL('options/options.html' + (hash ? '#' + hash : ''));
+    // runtime.openOptionsPage() may activate an existing settings tab in the
+    // first window. Always create the settings tab in the popup's own window.
+    const windowId = activeTab && Number.isInteger(activeTab.windowId) ? activeTab.windowId : null;
+    createOptionsTab(url, windowId);
   }
 
   async function translatePage() {

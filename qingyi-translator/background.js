@@ -173,10 +173,43 @@ chrome.contextMenus.onClicked.addListener(function (info, tab) {
   }
 });
 
+async function getCommandTargetTab() {
+  // 360 can return the first window for `tabs.query({lastFocusedWindow:true})`
+  // even after a new window is focused. `windows.getAll()` reports the correct
+  // focused flag, so choose the active tab from that window explicitly.
+  try {
+    const windows = await chrome.windows.getAll({ populate: true });
+    const candidates = windows.filter(function (item) { return item && Array.isArray(item.tabs); });
+    const focusedWindow = candidates.find(function (item) { return item.focused; });
+    if (focusedWindow) {
+      const activeTab = focusedWindow.tabs.find(function (tab) { return tab.active; });
+      if (activeTab && Number.isInteger(activeTab.id)) return activeTab;
+    }
+  } catch (error) {
+    // Fall through to the browser's last-focused query.
+  }
+
+  try {
+    const lastFocused = await chrome.windows.getLastFocused({ populate: true });
+    if (lastFocused && Array.isArray(lastFocused.tabs)) {
+      const activeTab = lastFocused.tabs.find(function (tab) { return tab.active; });
+      if (activeTab && Number.isInteger(activeTab.id)) return activeTab;
+    }
+  } catch (error) {
+    // Fall through to the legacy query.
+  }
+
+  try {
+    const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    return tabs && tabs[0] ? tabs[0] : null;
+  } catch (error) {
+    return null;
+  }
+}
+
 chrome.commands.onCommand.addListener(function (command) {
   if (command !== 'translate-page' && command !== 'restore-page') return;
-  chrome.tabs.query({ active: true, lastFocusedWindow: true }).then(function (tabs) {
-    const tab = tabs && tabs[0];
+  getCommandTargetTab().then(function (tab) {
     if (!tab || !Number.isInteger(tab.id)) return;
     return sendPageAction(tab.id, command === 'translate-page' ? 'translate' : 'restore');
   }).catch(function () {});

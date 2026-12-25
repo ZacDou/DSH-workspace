@@ -3,7 +3,7 @@
 
   const QY = root.QY = root.QY || {};
 
-  QY.VERSION = '1.0.2';
+  QY.VERSION = '1.0.3';
   QY.MAX_ITEM_CHARS = 1600;
   QY.MAX_BATCH_CHARS = 2800;
   QY.MAX_BATCH_ITEMS = 30;
